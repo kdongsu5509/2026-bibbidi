@@ -1,172 +1,146 @@
 # 결혼 준비 서비스, 비비디
 
-## 목차
+결혼식까지 준비해야 할 것들이 아주 많습니다. 이를 관리하기 위해서 많은 예비 부부들이 Jira, Excel, Notion 등을 사용하고 있지만, 이들의 사용 방법을 익히기도 어렵고, 어떤 일이 필요한지 알기 어려워 관리를 하고 있지 못하는 예비 부부들도 많다고 판단했습니다.
 
-- [서비스 링크](#서비스-링크)
-- [팀원](#팀원)
-- [실행 방법](#실행-방법)
-- [핵심 기능](#핵심-기능)
-- [기술 스택](#기술-스택)
-- [시스템 아키텍처](#시스템-아키텍처)
-- [ERD](#erd)
-- [문제 해결](#문제-해결)
-- [테스트 전략](#테스트-전략)
-- [AI 활용 기록](#ai-활용-기록)
-
-결혼을 하기 위해서는 할 일이 아주 많습니다. 이를 관리하기 위해서 `Jira`, `Excel`, `Notion` 등을 사용하고 있지만, 이들의 사용 방법을 익히기도 어렵고, 어떤 일이 필요한 지 알기 어렵다고 판단했습니다.
-
-비비디는 이러한 문제를 해결하기 위해 시작된 프로젝트입니다. 결혼식까지의 준비 상황을 한 곳에서 관리할 수 있도록 구성했으며, 무엇을 해야하는 지를 준비 목록이란 이름으로 제공합니다. 사용자는 준비 과정을 카테고리·단계·항목 순서로 볼 수 있고, 일정과 함께 관리할 수 있습니다. 준비 목록에서도 무엇을 골라야 할지 막막한 사용자들은 AI 챗봇과 이야기하면서 추천을 받고, 관리를 부탁할 수도 있습니다.
+비비디는 이러한 문제를 해결하기 위해 시작된 프로젝트입니다. 결혼식까지의 준비 상황을 한 곳에서 관리할 수 있도록 구성했으며, 무엇을 해야 하는지를 준비 목록이란 이름으로 제공합니다. 사용자는 준비 과정을 카테고리·단계·항목 순서로 볼 수 있고, 일정과 함께 관리할 수 있습니다. 준비 목록에서도 무엇을 골라야 할지 막막한 사용자들은 AI 챗봇과 이야기하면서 추천을 받고, 관리를 부탁할 수도 있습니다.
 
 ## 서비스 링크
 
-- 운영 서비스 : <https://www.bibbidi.kr>
-- 원본 저장소 : <https://github.com/woowacourse-teams/2026-bibbidi>
+- 운영 서비스 : https://www.bibbidi.kr
+- 원본 저장소 : https://github.com/woowacourse-teams/2026-bibbidi (이슈·PR·리뷰 자동화 이력은 원본 저장소에서 확인 가능)
 
 ## 팀원
 
 - 총 4명
-  - **백엔드**
-    - 고동수(라티, @kdongsu5509, 기여 : 30.4%)
-    - 박민욱(티뉴, @JohnPrk, 기여 : 18.8%)
-    - 김수민(보예, @boyekim, 기여 : 9.9%)
-  - **클라이언트**
-    - 김병현(바드, @byunghyunkim0, 기여 : 40.9%)
+    - 백엔드
+        - **고동수(라티, @kdongsu5509, 기여 : 30.4%)**
+        - 박민욱(티뉴, @JohnPrk, 기여 : 18.8%)
+        - 김수민(보예, @boyekim, 기여 : 9.9%)
+    - 클라이언트
+        - 김병현(바드, @byunghyunkim0, 기여 : 40.9%)
 
 ## 실행 방법
 
 ### BE
 
-- JDK 25 필요.
+- JDK 25 필요
 - 실행 프로필 : `dev` (권장)
-  - `prod` 사용 시 별도의 `mysql` 컨테이너 혹은 서버 필요
-  - `dev` 사용 시 `H2 in-memory DB`에 초기 데이터까지 적재.
-- 테스트
+    - `prod` 사용 시 별도의 MySQL 컨테이너 혹은 서버 필요
+    - `dev` 사용 시 H2 in-memory DB에 초기 데이터까지 적재
 
-    ```bash
-    cd BE
-    ./gradlew check
-    ```
+**테스트**
 
-- 실행 명령어(`swagger ui` 작성)
+```bash
+cd BE
+./gradlew check
+```
 
-    ```bash
-    cd BE
-    export SPRING_PROFILES_ACTIVE=dev
-    export AUTH_JWT_SECRET="local-only-secret-value-at-least-32-bytes-long"
-    export BIBBIDI_BALANCE_GAME_QUESTIONS_LOCATION="file:src/test/resources/balance-game/test-questions.json"
-    export BIBBIDI_BALANCE_GAME_TYPES_LOCATION="file:src/test/resources/balance-game/test-types.json"
-    ./gradlew bootRun
-    ```
+**실행 명령어 (Swagger UI 작성)**
 
-- 실행 명령어(`swagger ui` 작성 x)
+```bash
+cd BE
+export SPRING_PROFILES_ACTIVE=dev
+export AUTH_JWT_SECRET="local-only-secret-value-at-least-32-bytes-long"
+export BIBBIDI_BALANCE_GAME_QUESTIONS_LOCATION="file:src/test/resources/balance-game/test-questions.json"
+export BIBBIDI_BALANCE_GAME_TYPES_LOCATION="file:src/test/resources/balance-game/test-types.json"
+./gradlew bootRun
+```
 
-    ```bash
-    cd BE
-    export SPRING_PROFILES_ACTIVE=dev
-    export AUTH_JWT_SECRET="local-only-secret-value-at-least-32-bytes-long"
-    export BIBBIDI_BALANCE_GAME_QUESTIONS_LOCATION="file:src/test/resources/balance-game/test-questions.json"
-    export BIBBIDI_BALANCE_GAME_TYPES_LOCATION="file:src/test/resources/balance-game/test-types.json"
-    ./gradlew bootRun -x test -x openapi3 -x generateSwaggerUIBibbidi -x copySwaggerUI
-    ```
+**실행 명령어 (Swagger UI 작성 제외)**
 
-- 상태 확인: `http://localhost:8081/actuator/health`
+```bash
+cd BE
+export SPRING_PROFILES_ACTIVE=dev
+export AUTH_JWT_SECRET="local-only-secret-value-at-least-32-bytes-long"
+export BIBBIDI_BALANCE_GAME_QUESTIONS_LOCATION="file:src/test/resources/balance-game/test-questions.json"
+export BIBBIDI_BALANCE_GAME_TYPES_LOCATION="file:src/test/resources/balance-game/test-types.json"
+./gradlew bootRun -x test -x openapi3 -x generateSwaggerUIBibbidi -x copySwaggerUI
+```
+
+- 상태 확인: http://localhost:8081/actuator/health
 
 ### 프론트엔드
 
-- `Node.js 24`, `pnpm 11` 필요
-- `FE/.env.example`을 `FE/.env`로 복사 후 `BIBBIDI_API_PROXY_TARGET=http://localhost:8080`을 확인
+- Node.js 24, pnpm 11 필요
+- `FE/.env.example`을 `FE/.env`로 복사 후 `BIBBIDI_API_PROXY_TARGET=http://localhost:8080` 확인
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm web
 ```
 
-- 자세한 설정은 [FE/README.md](FE/README.md) 참고
+- 자세한 설정은 `FE/README.md` 참고
 
 ## 핵심 기능
 
-```mermaid
-flowchart LR
-    A[준비 목록 둘러보기] --> B[체크리스트에 담기]
-    A --> C[AI에게 묻기]
-    C --> B
-    B --> D[일정 잡기]
-    D --> E[진행·완료 처리]
-    E --> F[진행률과 다가오는 일정 확인]
-    F --> C
-```
-
 - **준비 목록(카탈로그)**
-  - 로그인 없이 카테고리 → 단계 → 항목 순서로 둘러보기
+    - 로그인 없이 카테고리 → 단계 → 항목 순서로 둘러보기
 - **소셜 로그인**
-  - 카카오·구글 계정 지원
-  - 약관 동의 시 로그인 전에 담아 둔 항목을 계정에 병합
+    - 카카오·구글 계정 지원
+    - 약관 동의 시 로그인 전에 담아 둔 항목을 계정에 병합
 - **체크리스트·일정**
-  - 준비 목록의 항목이나 직접 만든 할 일을 담고 완료 처리
-  - 할 일마다 날짜·시간·장소·메모 추가, 겹치는 일정 확인
+    - 준비 목록의 항목이나 직접 만든 할 일을 담고 완료 처리
+    - 할 일마다 날짜·시간·장소·메모 추가, 겹치는 일정 확인
 - **AI 챗봇**
-  - 내 체크리스트와 준비 목록 기준으로 답변·추천
-  - 추천 카드에서 바로 항목 담기
-  - 대화로 할 일의 상태·이름 변경과 삭제, 일정 추가·수정·완료·삭제. 변경 전에 내용을 알리고 동의를 받음
-  - 새 항목 담기는 도구로 하지 않고, 사용자가 추천 카드를 눌렀을 때 기존 체크리스트 API에서 처리
+    - 내 체크리스트와 준비 목록 기준으로 답변·추천
+    - 추천 카드에서 바로 항목 담기
+    - 대화로 할 일의 상태·이름 변경과 삭제, 일정 추가·수정·완료·삭제 (변경 전에 내용을 알리고 동의를 받음)
+    - 새 항목 담기는 도구로 하지 않고, 사용자가 추천 카드를 눌렀을 때 기존 체크리스트 API에서 처리
 - **밸런스게임**
-  - 질문에 답해 유형 알아보기
+    - 질문에 답해 유형 알아보기
 - **의견 보내기**
-  - 로그인 없이 좋았던 점과 아쉬운 점 남기기
+    - 로그인 없이 좋았던 점과 아쉬운 점 남기기
 
 ## 기술 스택
 
 - **백엔드(BE)**
-  - Java 25, Spring Boot 4.1, Spring Data JPA, Spring Security, Spring AI 2.0, Flyway, Caffeine
-  - DB : MySQL(운영), H2(개발·테스트)
-  - AI 모델 : Amazon Bedrock Converse, OpenAI
+    - Java 25, Spring Boot 4.1, Spring Data JPA, Spring Security, Spring AI 2.0, Flyway, Caffeine
+    - DB : MySQL(운영), H2(개발·테스트)
+    - AI 모델 : Amazon Bedrock Converse, OpenAI
 - **프론트엔드(Frontend)**
-  - React 19, TypeScript, Webpack, React Router, pnpm
-- **앱(`APP/`)**
-  - Kotlin Multiplatform, Jetpack Compose, SwiftUI
-  - 현재 두 플랫폼에서 앱 이름을 띄우는 진입 화면만 구현
+    - React 19, TypeScript, Webpack, React Router, pnpm
 - **인프라(Infra)**
-  - AWS EC2·S3·CloudFront·CodePipeline·CodeBuild·Lambda·SNS·CloudWatch
-  - Docker Compose, Nginx
+    - AWS EC2·S3·CloudFront·CodePipeline·CodeBuild·Lambda·SNS·CloudWatch
+    - Docker Compose, Nginx
 - **CI/CD**
-  - GitHub Actions : BE CI/CD, 프론트엔드 CI
-  - AWS CodePipeline : 프론트엔드 CD
+    - GitHub Actions : BE CI/CD, 프론트엔드 CI
+    - AWS CodePipeline : 프론트엔드 CD
 - **관측**
-  - Grafana, Prometheus, Loki, Tempo, Alloy
-  - Grafana Cloud IRM(장애 대응·온콜)
-  - Sentry, PostHog, Google Analytics
+    - Grafana, Prometheus, Loki, Tempo, Alloy
+    - Grafana Cloud IRM(장애 대응·온콜)
+    - Sentry, PostHog, Google Analytics
 - **테스트**
-  - JUnit, ArchUnit, Testcontainers, REST Docs, JaCoCo, PIT
-  - Vitest, React Testing Library
-  - k6
+    - JUnit, ArchUnit, Testcontainers, REST Docs, JaCoCo, PIT
+    - Vitest, React Testing Library
+    - k6
 
 ### 기술 선정 이유
 
 - **Spring Boot 4.1**
-  - 자동 설정·Starter·내장 Tomcat·Actuator로 개발과 운영 설정 부담 감소
-  - Spring Data JPA, Spring Security, Validation 등을 같은 생태계에서 확장
-  - Boot 3.5는 2026-06-30에 OSS 지원 종료, 4.0 대신 이미 GA인 4.1 채택
+    - 자동 설정·Starter·내장 Tomcat·Actuator로 개발과 운영 설정 부담 감소
+    - Spring Data JPA, Spring Security, Validation 등을 같은 생태계에서 확장
+    - Boot 3.5는 2026-06-30에 OSS 지원 종료, 4.0 대신 이미 GA인 4.1 채택
 - **JDK 25**
-  - Spring Boot 4 기준에 맞춰 선택, LTS가 아닌 JDK 26은 제외
-  - Gradle 툴체인으로 팀원 로컬 환경과 관계없이 버전 고정
-  - 툴체인 값만 바꿔 JDK 21로 빌드·기동되는 것을 확인
+    - Spring Boot 4 기준에 맞춰 선택, LTS가 아닌 JDK 26은 제외
+    - Gradle 툴체인으로 팀원 로컬 환경과 관계없이 버전 고정
+    - 툴체인 값만 바꿔 JDK 21로 빌드·기동되는 것을 확인
 - **MySQL**
-  - PostgreSQL은 커넥션 풀러를 따로 운영할 가능성이 있는데 관리할 인력이 없고, 주요 쿼리가 PK 조회와 짧은 트랜잭션 중심이라 제외
+    - PostgreSQL은 커넥션 풀러를 따로 운영할 가능성이 있는데 관리할 인력이 없고, 주요 쿼리가 PK 조회와 짧은 트랜잭션 중심이라 제외
 - **Spring AI**
-  - AI 모델은 DB를 직접 볼 수 없으므로, 서버가 정해 둔 조회·변경 기능을 Tool Calling으로 호출
+    - AI 모델은 DB를 직접 볼 수 없으므로, 서버가 정해 둔 조회·변경 기능을 Tool Calling으로 호출
 - **SSE(Server-Sent Events)**
-  - 생성 중인 답변을 `delta` 이벤트 조각으로 바로 전달
-  - `done`·`failure` 이벤트로 정상 완료와 실패 구분
+    - 생성 중인 답변을 `delta` 이벤트 조각으로 바로 전달
+    - `done`·`failure` 이벤트로 정상 완료와 실패 구분
 - **Caffeine 로컬 캐시**
-  - 서버가 1대이고 모든 사용자가 같은 카탈로그 값 하나를 받으므로 별도 Redis 없이 처리
+    - 서버가 1대이고 모든 사용자가 같은 카탈로그 값 하나를 받으므로 별도 Redis 없이 처리
 - **Testcontainers MySQL**
-  - H2만으로는 Flyway SQL과 실제 MySQL DDL, JPA 매핑의 일치를 보장할 수 없어 마이그레이션 검증에 사용
+    - H2만으로는 Flyway SQL과 실제 MySQL DDL, JPA 매핑의 일치를 보장할 수 없어 마이그레이션 검증에 사용
 - **k6**
-  - 오픈 소스이고 부가 기능이 필요 없어 상용 도구 제외
-  - 로컬과 GitHub Actions runner의 구동 시간·메모리를 아끼려고 JVM 기반 도구 제외
-  - Locust와 비교해, 기존에 쓰던 Grafana 도구와 지표 연동이 쉬운 k6 선택
-- **`mysqldump` + binlog**
-  - 확인 당시 DB가 약 1.16MiB로 작아, 별도 백업 도구 없이 파일을 직접 확인하고 SQL로 복구할 수 있는 조합부터 적용
+    - 오픈 소스이고 부가 기능이 필요 없어 상용 도구 제외
+    - 로컬과 GitHub Actions runner의 구동 시간·메모리를 아끼려고 JVM 기반 도구 제외
+    - Locust와 비교해, 기존에 쓰던 Grafana 도구와 지표 연동이 쉬운 k6 선택
+- **mysqldump + binlog**
+    - 확인 당시 DB가 약 1.16MiB로 작아, 별도 백업 도구 없이 파일을 직접 확인하고 SQL로 복구할 수 있는 조합부터 적용
 
 ## 시스템 아키텍처
 
@@ -229,9 +203,8 @@ flowchart LR
 | --- | --- | --- | --- |
 | 운영 | Bedrock | Spring AI OpenAI | Bedrock |
 | 품질 평가 | Bedrock | CLI | CLI |
-
-- **혼합 요청** : 준비 관련 요청과 도메인 밖 요청이 섞이면 차단하지 않고 모델에 전달
-- **모델 전환** : 답변 전송과 변경 도구 실행이 시작되기 전에 실패하면 다른 등급으로 재시도
+- 혼합 요청 : 준비 관련 요청과 도메인 밖 요청이 섞이면 차단하지 않고 모델에 전달
+- 모델 전환 : 답변 전송과 변경 도구 실행이 시작되기 전에 실패하면 다른 등급으로 재시도
 
 ### 배포 흐름
 
@@ -244,13 +217,13 @@ flowchart LR
     R -- push --> PCD[운영 CD<br/>블루/그린]
 ```
 
-- **백엔드**
-  - 승격 배포는 개발 서버에서 검증한 이미지를 다시 빌드하지 않고 운영에 배포
-  - hotfix만 새로 빌드
-- **프론트엔드**
-  - `dev-fe`, `release-fe`에 push하면 CodePipeline이 S3에 올리고 CloudFront 무효화
-- **참고**
-  - 이 사본 저장소에는 runner와 secrets가 없어 GitHub Actions 비활성화
+- 백엔드
+    - 승격 배포는 개발 서버에서 검증한 이미지를 다시 빌드하지 않고 운영에 배포
+    - hotfix만 새로 빌드
+- 프론트엔드
+    - `dev-fe`, `release-fe`에 push하면 CodePipeline이 S3에 올리고 CloudFront 무효화
+- 참고
+    - 이 사본 저장소에는 runner와 secrets가 없어 GitHub Actions 비활성화
 
 ## ERD
 
@@ -372,125 +345,123 @@ erDiagram
 ### 무중단 배포
 
 - **문제**
-  - 기존 컨테이너를 먼저 내리는 배포 방식이라, 새 앱이 뜰 때까지 요청이 실패했음
-  - 챗봇 답변 중에 연결이 끊기면 답변이 중간에 잘렸음
-  - 새 버전의 기동이나 전환이 실패하면 서비스가 그대로 멈출 위험이 있었음
+    - 기존 컨테이너를 먼저 내리는 배포 방식이라, 새 앱이 뜰 때까지 요청이 실패했음
+    - 챗봇 답변 중에 연결이 끊기면 답변이 중간에 잘렸음
+    - 새 버전의 기동이나 전환이 실패하면 서비스가 그대로 멈출 위험이 있었음
 - **해결**
-  - 롤링·카나리·블루/그린 가운데 블루/그린 선택
-  - 블루/그린을 쓴 이유
-    - Nginx가 BE 인스턴스 하나로 전달하는 기존 구조를 그대로 활용 가능
-    - 평소에는 인스턴스 하나로 운영하고, 배포 중에만 새 앱을 추가로 실행
-    - 새 앱의 준비를 확인한 뒤 전환하고, 실패하면 기존 앱으로 복구 가능
-  - 블루/그린 전환과 복구 스크립트 구성
-  - 실서버에 실패를 주입해 복구 동작 검증
+    - 롤링·카나리·블루/그린 가운데 블루/그린 선택
+    - 블루/그린을 쓴 이유
+        - Nginx가 BE 인스턴스 하나로 전달하는 기존 구조를 그대로 활용 가능
+        - 평소에는 인스턴스 하나로 운영하고, 배포 중에만 새 앱을 추가로 실행
+        - 새 앱의 준비를 확인한 뒤 전환하고, 실패하면 기존 앱으로 복구 가능
+    - 블루/그린 전환과 복구 스크립트 구성
+    - 실서버에 실패를 주입해 복구 동작 검증
 - **결과**
-  - 복구 구간의 외부 HTTPS 요청 55개 모두 성공
-  - 대화 기억이 앱 메모리에 있어 교체 후 맥락이 이어지지 않음
-  - 실제 챗봇 SSE의 전환 검증은 남아 있음
+    - 복구 구간의 외부 HTTPS 요청 55개 모두 성공
 
 ### 챗봇의 SSE 502 오류 해결
 
 - **문제**
-  - 응답 헤더가 깨진 채 전달되어, 사용자가 챗봇 답변 대신 502 오류를 받았음
+    - 응답 헤더가 깨진 채 전달되어, 사용자가 챗봇 답변 대신 502 오류를 받았음
 - **해결**
-  - 보안 헤더를 작성하는 경로가 SSE 전송과 겹치는 것을 원인으로 추정
-  - 보안 헤더를 요청 스레드에서 먼저 쓰도록 변경
+    - 보안 헤더를 작성하는 경로가 SSE 전송과 겹치는 것을 원인으로 추정
+    - 보안 헤더를 요청 스레드에서 먼저 쓰도록 변경
 - **결과**
-  - 로컬 Nginx 경유 60초 측정에서 실행마다 1~5건씩 나오던 오류가 두 번 모두 0건
+    - 로컬 Nginx 경유 60초 측정에서 실행마다 1~5건씩 나오던 오류가 두 번 모두 0건
 
 ### 챗봇 프롬프트와 평가 방식 정리
 
 - **문제**
-  - 평가 80건 중 12건이 목표 점수인 5점 만점에 4점에 못 미쳤음
-  - 요청한 내용을 다 채우지 못하거나 서비스 범위를 벗어난 답변이 있었음
-  - 평가용 답변을 서비스와 다른 입력으로 만들어, 평가 결과를 그대로 믿기 어려웠음
+    - 프롬프트 개선용 평가 80건 중 12건이 목표 점수(5점 만점에 4점)에 못 미쳤음
+    - 요청한 내용을 다 채우지 못하거나 서비스 범위를 벗어난 답변이 있었음
+    - 평가용 답변을 서비스와 다른 입력으로 만들어, 평가 결과를 그대로 믿기 어려웠음
 - **해결**
-  - 평가에서도 서비스와 같은 경로로 답변 생성
-  - 시스템 프롬프트에 도구 호출 시점과 추천·거절 규칙을 구체적으로 명시
+    - 평가에서도 서비스와 같은 경로로 답변을 생성하도록 통일
+    - 시스템 프롬프트에 도구 호출 시점과 추천·거절 규칙을 구체적으로 명시
 - **결과**
-  - 기준 미달이 12건에서 6건으로 감소
-  - 새로 나빠진 평가 4건, 평균 입력 토큰 23.6% 증가
-  - 평가는 운영 모델이 아닌 Codex·Claude CLI로 진행
+    - 프롬프트 개선 평가 기준 미달이 12건에서 6건으로 감소 (모델 라우팅 비용·품질 비교는 별도 57개 시나리오로 진행)
+    - 새로 나빠진 평가 4건, 평균 입력 토큰 23.6% 증가
+    - 프롬프트 개선 평가는 운영 모델이 아닌 Codex·Claude CLI로 진행
 
 ### 챗봇의 데이터 변경 범위 제한
 
 - **문제**
-  - 대화만으로 체크리스트와 일정 변경이 가능해, 모델의 오판이 원치 않는 수정·삭제로 이어질 위험이 있었음
+    - 대화만으로 체크리스트와 일정 변경이 가능해, 모델의 오판이 원치 않는 수정·삭제로 이어질 위험이 있었음
 - **해결**
-  - 사용자 ID는 모델이 아니라 서버가 `ToolContext`로 전달
-  - 변경은 할 일의 상태·이름·삭제와 일정의 추가·수정·완료·삭제로 한정, 새 항목 담기는 추천 카드로 안내
-  - 시스템 프롬프트와 도구 설명에 규칙 명시 : 변경 내용을 알리고 다음 메시지에서 동의했을 때만 호출
-  - 대상 ID는 `getMyChecklist`로 확인한 것만 사용하고 도구가 오류 없이 끝났을 때만 변경했다고 안내하도록 지시
-  - 변경 도구 실행이 시작된 요청은 실패해도 다른 모델로 재시도하지 않음
+    - 사용자 ID는 모델이 아니라 서버가 `ToolContext`로 전달
+    - 변경은 할 일의 상태·이름·삭제와 일정의 추가·수정·완료·삭제로 한정, 새 항목 담기는 추천 카드로 안내
+    - 시스템 프롬프트와 도구 설명에 규칙 명시 : 변경 내용을 알리고 다음 메시지에서 동의했을 때만 호출
+    - 대상 ID는 `getMyChecklist`로 확인한 것만 사용하고 도구가 오류 없이 끝났을 때만 변경했다고 안내하도록 지시
+    - 변경 도구 실행이 시작된 요청은 실패해도 다른 모델로 재시도하지 않음
 - **결과**
-  - 변경이 성공하면 서버가 SSE로 갱신 이벤트 전송
-  - 동의 확인은 프롬프트와 도구 설명의 지시에 의존
+    - 변경이 성공하면 서버가 SSE로 갱신 이벤트 전송
+    - 동의 확인은 프롬프트와 도구 설명의 지시에 의존
 
 ### 모니터링 서버 자체 구축
 
 - **문제**
-  - Grafana Cloud의 제공 용량이 작아 데이터 전체 수집, 특히 Tempo 트레이스 저장이 어려웠음
-  - 자체 서버가 알림까지 맡아, 서버가 죽으면 알림도 함께 끊길 수 있었음
+    - Grafana Cloud의 제공 용량이 작아 데이터 전체 수집, 특히 Tempo 트레이스 저장이 어려웠음
+    - 자체 서버가 알림까지 맡아, 서버가 죽으면 알림도 함께 끊길 수 있었음
 - **해결**
-  - 2026년 10월 8일 메트릭·로그·트레이스 저장을 Grafana Cloud에서 자체 모니터링 서버로 전환
-  - CloudWatch 상태 검사 경보로 모니터링 서버를 따로 감시
-  - Critical 알림은 당번 전화와 Discord, Warning 알림은 Discord로만 전송
+    - 2026년 10월 8일 메트릭·로그·트레이스 저장을 Grafana Cloud에서 자체 모니터링 서버로 전환
+    - CloudWatch 상태 검사 경보로 모니터링 서버를 따로 감시
+    - Critical 알림은 당번 전화와 Discord, Warning 알림은 Discord로만 전송
 - **결과**
-  - Grafana Cloud는 온콜 도구인 IRM에만 사용
+    - Grafana Cloud는 온콜 도구인 IRM에만 사용
 
 ### 반복되는 로그 수집 경고 제거
 
 - **문제**
-  - Alloy가 재연결할 때마다 오래된 마지막 줄을 다시 보내, Loki의 수집 거부 경고가 반복됐음
+    - Alloy가 재연결할 때마다 오래된 마지막 줄을 다시 보내, Loki의 수집 거부 경고가 반복됐음
 - **해결**
-  - 6일 넘은 로그는 전송 전에 버리도록 설정
-  - 배포 서버 디스크를 매일 정리
+    - 6일 넘은 로그는 전송 전에 버리도록 설정
+    - 배포 서버 디스크를 매일 정리
 
 ### CI 테스트 시간 단축
 
 - **문제**
-  - BE 테스트가 177초나 걸려 결과 확인과 병합이 지연됐음
+    - BE 테스트가 177초나 걸려 결과 확인과 병합이 지연됐음
 - **해결**
-  - 결과 캐시, 클래스 병렬 실행, ARM runner 도입
+    - 결과 캐시, 클래스 병렬 실행, ARM runner 도입
 - **결과**
-  - 테스트 단계 중앙값이 이전 7회 기준 177초에서 변경 후 1회 기준 82초로 감소
+    - 테스트 단계 중앙값이 이전 7회 기준 177초에서 변경 후 1회 기준 82초로 감소
 
 ## 테스트 전략
 
 - 각 계층이 책임지는 규칙을 가장 가까운 작은 테스트에서 검증
 - 외부 서비스의 실제 호출은 기본 테스트에서 제외
-- 자세한 기준 : [docs/convention/test-strategy.md](docs/convention/test-strategy.md)
+- 자세한 기준 : `docs/convention/test-strategy.md`
 
 ### BE
 
-- **Domain** : Spring 없이 상태 전이와 불변식을 단위 테스트
-- **Service** : 대역을 쓴 단위 테스트, 여러 저장소의 롤백은 H2 통합 테스트로 확인
-- **Repository** : `@DataJpaTest`와 H2로 검증
-- **Controller** : MockMvc로 HTTP 계약·입력 검증·인가 확인, REST Docs 생성
-- **동시 요청** : 클래스 단위 트랜잭션 없이 실행해 `UNIQUE` 제약 위반 재현
-- **아키텍처** : ArchUnit으로 계층 의존 방향과 테스트 작성 규칙 검사
-- **마이그레이션** : Testcontainers MySQL로 검증, Docker가 없으면 건너뜀
-- **AI 답변 품질** : 실제 모델을 호출하는 `aiEvaluationTest`를 수동 실행
-- **빌드 실패 기준**
-  - `check` 태스크 : JaCoCo 전체 커버리지 70% 미만
-  - 백엔드 CI의 별도 PIT 단계 : PR에서 변경한 운영 클래스의 합산 변이 점수 90% 미만
+- Domain : Spring 없이 상태 전이와 불변식을 단위 테스트
+- Service : 대역을 쓴 단위 테스트, 여러 저장소의 롤백은 H2 통합 테스트로 확인
+- Repository : `@DataJpaTest`와 H2로 검증
+- Controller : MockMvc로 HTTP 계약·입력 검증·인가 확인, REST Docs 생성
+- 동시 요청 : 클래스 단위 트랜잭션 없이 실행해 UNIQUE 제약 위반 재현
+- 아키텍처 : ArchUnit으로 계층 의존 방향과 테스트 작성 규칙 검사
+- 마이그레이션 : Testcontainers MySQL로 검증, Docker가 없으면 건너뜀
+- AI 답변 품질 : 실제 모델을 호출하는 `aiEvaluationTest`를 수동 실행
+- 빌드 실패 기준 : `check` 태스크
+    - JaCoCo 전체 커버리지 70% 미만
+    - PR에서 변경한 운영 클래스의 PIT 변이 점수 90% 미만
 
 ### 프론트엔드
 
-- **도구** : Vitest, React Testing Library, jsdom
-- **검증 대상** : 모델, 저장소, API 경계, 훅, 화면
-- **주요 확인 상황**
-  - 저장 후 재조회 실패
-  - 로그인 병합 실패
-  - 사용자 전환 뒤 늦은 응답
-  - SSE 청크 경계
-  - 분석·오류 추적 전 개인정보 정제
-- **제외** : 실제 BE까지 연결하는 E2E, 실기기 렌더링
+- 도구 : Vitest, React Testing Library, jsdom
+- 검증 대상 : 모델, 저장소, API 경계, 훅, 화면
+- 주요 확인 상황
+    - 저장 후 재조회 실패
+    - 로그인 병합 실패
+    - 사용자 전환 뒤 늦은 응답
+    - SSE 청크 경계
+    - 분석·오류 추적 전 개인정보 정제
+- 제외 : 실제 BE까지 연결하는 E2E, 실기기 렌더링
 
 ### 부하
 
-- k6 시나리오 : [Infra/k6](Infra/k6/README.md)
-- 부하 환경 구성 : [Infra/loadtest](Infra/loadtest/README.md)
+- k6 시나리오 : `Infra/k6`
+- 부하 환경 구성 : `Infra/loadtest`
 
 ## AI 활용 기록
 
@@ -508,10 +479,13 @@ erDiagram
 
 리뷰봇은 사전 검사와 AI 코드 리뷰의 두 단계로 나눴습니다. 1차 사전 검사(PR 생성 시)에서는 이슈 연결 여부, 이슈·PR 본문의 최소 분량, 비밀정보 노출, 프롬프트 인젝션 의심 요소, 리뷰봇 자체의 변경 여부 등을 검사하며 통과한 PR만 다음 단계로 넘어갑니다. 이어지는 2차 AI 리뷰에서는 PR의 실제 코드 변경을 검토해 발견한 문제를 심각도로 구분하고 변경 라인에 댓글로 남기며 특정 라인에 연결하기 어려운 문제와 설계 질문은 PR 전체 요약 댓글로 남깁니다. 최종적으로는 AI의 지적을 그대로 받아들이지 않고 사람이 변경 사항과 리뷰 내용을 확인합니다.
 
-### 4. 꼭 지킬 구조는 테스트로 검사
+### 4. ArchUnit 아키텍처 검증
 
-처음에는 코드 작성 방식을 리뷰에서 확인했지만 같은 실수가 계속 반복됐습니다. 그래서 테스트로 검증하는 방식을 도입하였습니다. 계층 의존 방향과 테스트 작성 규칙은 ArchUnit 테스트로 검사하며, 규칙을 어기면 CI에서 실패하게 했습니다. 전체 커버리지가 70% 미만일 때도 JaCoCo 검증에서 실패합니다.
+- 계층 의존 방향 검사
+- 테스트 작성 규칙 검사
 
-### 5. 변이 테스트로 테스트를 검증
+### 5. 커버리지·변이 테스트 게이트
 
-테스트 통과와 커버리지만으로는 코드의 동작이 바뀌었을 때 테스트가 알아차리는지 확인할 수 없었습니다. 그래서 코드를 일부러 바꿔 본 뒤 테스트가 실패하는지 보는 PIT 변이 테스트를 도입했습니다. 기존 코드 전체에 한 번에 기준을 적용하지 않고 PR에서 변경한 운영 클래스부터 검사하며, 합산 변이 점수가 90% 미만이면 백엔드 CI가 실패합니다.
+- `check` 태스크에서 아래 기준에 미달하면 빌드 실패
+    - JaCoCo 전체 커버리지 70% 미만
+    - PR에서 변경한 운영 클래스의 PIT 변이 점수 90% 미만
